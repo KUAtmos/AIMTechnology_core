@@ -233,6 +233,9 @@ emax(ME,MK)$(K_EXRES(MK) and %calc_year% gt %start_year%)       =emax_ex_y_load(
 
 $if %techgrowth_con%==on  $ife not %calc_year%==%start_year% $include '%prog_dir%/inc_prog/techgrowth.gms';
 
+* optional wrapper-side updates of the parameters of this year
+$if exist '%prog_dir%/inc_prog/calc_presolve.gms' $include '%prog_dir%/inc_prog/calc_presolve.gms'
+
 * bound settings
 
 RES_END.up(MR,INT)$MR_INT(MR,INT)                               =res_end_up(MR,INT,'%calc_year%');
@@ -304,6 +307,9 @@ vswr(R,I,L)$FL_IL(R,I,L)            =VS.l(R,I,L);
 * update exhaustible resources potential
 emax_ex(ME,MK)$K_EXRES(MK)          =max(0,emax_ex(ME,MK)-sum(M_MK(MK,K),sum((R,I)$(M_ME(R,I,ME) and FL_IK(R,I,K)),VE.l(R,I,K)))*t_int);
 emax_ex_y(ME,MK)$K_EXRES(MK)        =emax_ex(ME,MK)/t_int;
+
+* optional wrapper-side updates after the solve
+$if exist '%prog_dir%/inc_prog/calc_postsolve.gms' $include '%prog_dir%/inc_prog/calc_postsolve.gms'
 
 
 * output scenario solution summary
