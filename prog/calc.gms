@@ -201,6 +201,8 @@ cp(R,I,L)$FL_RP(R,I,L)                                          =bp(R,I,L)*(1-sc
 cp_t(R,I,L)$FL_RP(R,I,L)                                        =cp(R,I,L)/t_int;
 
 * update cohort information
+* remove negative solver noise (down to about -2e-7) in the stock carried over from the previous year: it makes the next year infeasible at tight tolerances
+sc_load(R,I,L,H)$(sc_load(R,I,L,H) lt 0) = 0;
 age(H)$(%calc_year% gt v_year(H))                               =%calc_year%-v_year(H);
 ssc(R,I,L,H)$(%calc_year% eq %start_year% and FL_IL(R,I,L))     =sc_base(R,I,L,H);
 ssc(R,I,L,H)$(%calc_year% gt %start_year% and FL_IL(R,I,L))     =sc_load(R,I,L,H);
